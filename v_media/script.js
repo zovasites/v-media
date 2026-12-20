@@ -812,6 +812,96 @@
     goToSlide(0, "init");
   });
 
+  // Inline "Send a Message" Enquiry Form (closing section)
+  const inlineEnquiryForm = document.querySelector("[data-inline-enquiry-form]");
+  if (inlineEnquiryForm) {
+    const inlineError = inlineEnquiryForm.querySelector("[data-inline-enquiry-error]");
+    const inlineStatus = inlineEnquiryForm.querySelector("[data-inline-enquiry-status]");
+    const inlineStatusText = inlineEnquiryForm.querySelector("[data-inline-enquiry-status-text]");
+    const inlineMailtoLink = inlineEnquiryForm.querySelector("[data-inline-enquiry-mailto]");
+    const inlineCopyBtn = inlineEnquiryForm.querySelector("[data-inline-enquiry-copy]");
+    const recipientEmail = "vathsan16@gmail.com";
+    let lastInlineSummary = "";
+
+    inlineEnquiryForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const formData = new FormData(inlineEnquiryForm);
+      const fullName = String(formData.get("fullName") || "").trim();
+      const phone = String(formData.get("phone") || "").trim();
+      const email = String(formData.get("email") || "").trim();
+      const service = String(formData.get("service") || "").trim();
+      const message = String(formData.get("message") || "").trim();
+
+      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      let errorMessage = "";
+
+      if (!fullName) {
+        errorMessage = "Please enter your name.";
+      } else if (!phone) {
+        errorMessage = "Please enter your phone number.";
+      } else if (!email || !emailValid) {
+        errorMessage = "Please enter a valid email address.";
+      } else if (!message) {
+        errorMessage = "Please share your project details or message.";
+      }
+
+      if (errorMessage) {
+        if (inlineError) {
+          inlineError.textContent = errorMessage;
+          inlineError.hidden = false;
+        }
+        if (inlineStatus) inlineStatus.hidden = true;
+        return;
+      }
+
+      if (inlineError) inlineError.hidden = true;
+
+      const subject = `New Enquiry — ${fullName} | V MEDIA`;
+      const summaryLines = [
+        "New Enquiry — V MEDIA",
+        "----------------------",
+        `Your Name: ${fullName}`,
+        `Phone Number: ${phone}`,
+        `Email Address: ${email}`,
+        `Service Interested In: ${service || "General Enquiry"}`,
+        `Project Details / Message: ${message}`,
+      ];
+      lastInlineSummary = summaryLines.join("\n");
+
+      const mailtoUrl = `mailto:${recipientEmail}?subject=${encodeURIComponent(
+        subject
+      )}&body=${encodeURIComponent(lastInlineSummary)}`;
+
+      if (inlineMailtoLink) {
+        inlineMailtoLink.setAttribute("href", mailtoUrl);
+      }
+      if (inlineStatusText) {
+        inlineStatusText.textContent = `Opening your email app with your enquiry pre-filled for ${recipientEmail}. Please press Send to complete your submission.`;
+      }
+      if (inlineStatus) {
+        inlineStatus.hidden = false;
+      }
+
+      window.location.href = mailtoUrl;
+    });
+
+    if (inlineCopyBtn) {
+      inlineCopyBtn.addEventListener("click", async () => {
+        if (!lastInlineSummary) return;
+        try {
+          await navigator.clipboard.writeText(lastInlineSummary);
+          inlineCopyBtn.textContent = "Copied!";
+          window.setTimeout(() => {
+            inlineCopyBtn.textContent = "Copy details";
+          }, 2200);
+        } catch {
+          inlineCopyBtn.textContent = "Select & copy manually";
+        }
+      });
+    }
+  }
+
   // Footer copyright year
   const yearEl = document.querySelector("[data-year]");
   if (yearEl) {

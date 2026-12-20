@@ -1972,6 +1972,142 @@
           Whether you are launching a new venture or elevating an established brand,
           V MEDIA is ready to craft creative solutions that move your business forward.
         </p>
+
+        <div class="inline-enquiry-card" id="enquiry">
+          <div class="inline-enquiry-header">
+            <h3 class="inline-enquiry-title">Send a Message</h3>
+            <p class="inline-enquiry-subtitle">
+              Fill out the form below and we&rsquo;ll reply right away.
+            </p>
+          </div>
+
+          <form class="inline-enquiry-form" data-inline-enquiry-form novalidate>
+            <div class="inline-enquiry-field">
+              <label for="inline-enquiry-name">
+                Your Name <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="inline-enquiry-name"
+                name="fullName"
+                type="text"
+                autocomplete="name"
+                placeholder="e.g. Ramesh Kumar"
+                required
+              />
+            </div>
+
+            <div class="inline-enquiry-field">
+              <label for="inline-enquiry-phone">
+                Phone Number <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="inline-enquiry-phone"
+                name="phone"
+                type="tel"
+                autocomplete="tel"
+                placeholder="e.g. +91 98421 73232"
+                required
+              />
+            </div>
+
+            <div class="inline-enquiry-field">
+              <label for="inline-enquiry-email">
+                Email Address <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="inline-enquiry-email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="e.g. ramesh@example.com"
+                required
+              />
+            </div>
+
+            <div class="inline-enquiry-field">
+              <label for="inline-enquiry-service">Service Interested In</label>
+              <div class="inline-enquiry-select-wrap">
+                <select id="inline-enquiry-service" name="service">
+                  <option value="Social Media Management">Social Media Management</option>
+                  <option value="Personal Branding">Personal Branding</option>
+                  <option value="Promotional Videos">Promotional Videos</option>
+                  <option value="Video Shoot">Video Shoot</option>
+                  <option value="Video Edits">Video Edits</option>
+                  <option value="Brand Growth &amp; Creative Solutions">Brand Growth &amp; Creative Solutions</option>
+                  <option value="Other / General Enquiry">Other / General Enquiry</option>
+                </select>
+                <svg
+                  class="inline-enquiry-select-chevron"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M5 7.5L10 12.5L15 7.5"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+            </div>
+
+            <div class="inline-enquiry-field">
+              <label for="inline-enquiry-message">
+                Project Details / Message <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <textarea
+                id="inline-enquiry-message"
+                name="message"
+                rows="4"
+                placeholder="Tell us about your business, vision, or any specific requirements..."
+                required
+              ></textarea>
+            </div>
+
+            <p class="inline-enquiry-error" role="alert" hidden data-inline-enquiry-error></p>
+
+            <button class="inline-enquiry-submit" type="submit">
+              <span>Send Inquiry Now</span>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M21.5 3.5L10.2 14.8M21.5 3.5L14.8 20.5L10.2 14.8M21.5 3.5L3.5 9.8L10.2 14.8"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+
+            <div
+              class="inline-enquiry-status"
+              role="status"
+              aria-live="polite"
+              hidden
+              data-inline-enquiry-status
+            >
+              <p data-inline-enquiry-status-text></p>
+              <div class="inline-enquiry-status-links">
+                <a
+                  class="inline-enquiry-fallback-link"
+                  href="mailto:vathsan16@gmail.com"
+                  data-inline-enquiry-mailto
+                >
+                  Open email app
+                </a>
+                <button
+                  class="inline-enquiry-copy-btn"
+                  type="button"
+                  data-inline-enquiry-copy
+                >
+                  Copy details
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
       </div>
     </section>
   </main>
