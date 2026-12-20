@@ -902,6 +902,83 @@
     }
   }
 
+  // Animated count-up stats (Homepage hero)
+  const statsContainers = Array.from(
+    document.querySelectorAll("[data-stats-counter]")
+  );
+
+  if (statsContainers.length > 0) {
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    const animateCounters = (container) => {
+      if (container.dataset.statsAnimated === "true") return;
+      container.dataset.statsAnimated = "true";
+
+      const counters = Array.from(
+        container.querySelectorAll("[data-count-target]")
+      );
+
+      if (prefersReducedMotion || !window.requestAnimationFrame) {
+        counters.forEach((el) => {
+          el.textContent = el.getAttribute("data-count-target") || "0";
+        });
+        return;
+      }
+
+      const duration = 1800;
+
+      counters.forEach((el, index) => {
+        const target = Number.parseInt(
+          el.getAttribute("data-count-target") || "0",
+          10
+        );
+        if (!Number.isFinite(target) || target <= 0) return;
+
+        el.textContent = "0";
+        const delay = index * 120;
+
+        window.setTimeout(() => {
+          const startTime = performance.now();
+
+          const tick = (now) => {
+            const elapsed = now - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const current = Math.round(eased * target);
+            el.textContent = String(current);
+
+            if (progress < 1) {
+              window.requestAnimationFrame(tick);
+            } else {
+              el.textContent = String(target);
+            }
+          };
+
+          window.requestAnimationFrame(tick);
+        }, delay);
+      });
+    };
+
+    if ("IntersectionObserver" in window && !prefersReducedMotion) {
+      const statsObserver = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              animateCounters(entry.target);
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.25 }
+      );
+      statsContainers.forEach((container) => statsObserver.observe(container));
+    } else {
+      statsContainers.forEach(animateCounters);
+    }
+  }
+
   // Footer copyright year
   const yearEl = document.querySelector("[data-year]");
   if (yearEl) {
