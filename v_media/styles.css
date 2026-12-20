@@ -1249,6 +1249,139 @@ button {
 }
 
 /* ==========================================================================
+   WHAT WE DO — SERVICES SHOWCASE
+   ========================================================================== */
+.what-we-do-section {
+  position: relative;
+  padding-block: var(--section-py);
+  background:
+    radial-gradient(circle at 18% 12%, rgba(229, 9, 9, 0.12), transparent 44%),
+    radial-gradient(circle at 86% 88%, rgba(229, 9, 9, 0.08), transparent 48%),
+    var(--color-black-deep);
+  color: var(--color-white);
+  border-top: 1px solid var(--color-border-dark);
+  border-bottom: 1px solid var(--color-border-dark);
+  overflow: hidden;
+}
+
+.what-we-do-section .section-title {
+  color: var(--color-white);
+}
+
+.what-we-do-section .section-lead {
+  color: var(--color-ink-light-muted);
+}
+
+.what-we-do-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.what-we-do-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0.75rem;
+  background: linear-gradient(180deg, rgba(26, 26, 29, 0.96) 0%, rgba(15, 15, 17, 0.98) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 16px;
+  transition:
+    transform var(--transition-base),
+    border-color var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+.what-we-do-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(229, 9, 9, 0.45);
+  box-shadow: 0 22px 44px -20px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(229, 9, 9, 0.18);
+}
+
+.what-we-do-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 11px;
+  background: #1a1a1d;
+}
+
+.what-we-do-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 460ms var(--ease-out);
+}
+
+.what-we-do-card:hover .what-we-do-media img {
+  transform: scale(1.045);
+}
+
+.what-we-do-body {
+  padding: 1rem 0.5rem 0.55rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.what-we-do-title {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--color-white);
+}
+
+.what-we-do-caption {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #b5b5be;
+}
+
+@media (max-width: 1024px) {
+  .what-we-do-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+}
+
+@media (max-width: 540px) {
+  .what-we-do-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .what-we-do-card {
+    padding: 0.5rem;
+    border-radius: 13px;
+  }
+
+  .what-we-do-media {
+    border-radius: 9px;
+    aspect-ratio: 4 / 3;
+  }
+
+  .what-we-do-body {
+    padding: 0.72rem 0.3rem 0.35rem;
+    gap: 0.3rem;
+  }
+
+  .what-we-do-title {
+    font-size: 0.94rem;
+  }
+
+  .what-we-do-caption {
+    font-size: 0.78rem;
+    line-height: 1.45;
+  }
+}
+
+/* ==========================================================================
    CLOSING CTA SECTION
    ========================================================================== */
 .closing-section {
