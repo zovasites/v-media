@@ -663,16 +663,20 @@ button {
 .social-profile-link {
   width: 100%;
   max-width: 560px;
+  min-width: 0;
   min-height: 54px;
-  padding: 0.92rem 1.85rem;
+  padding: 0.92rem 1.5rem;
   border-radius: var(--radius-md);
   border: 0;
   background: linear-gradient(90deg, #833ab4 0%, #d62976 35%, #f51d25 60%, #fa7e1e 85%, #fcaf45 100%);
   box-shadow: 0 12px 28px -10px rgba(214, 41, 118, 0.48);
-  font-size: 0.96rem;
+  font-size: clamp(0.82rem, 1vw, 0.96rem);
   font-weight: 800;
+  line-height: 1.25;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+  text-align: center;
+  white-space: normal;
   animation: btnFloat 3.4s ease-in-out infinite;
 }
 
@@ -1861,6 +1865,10 @@ button {
   box-shadow: var(--shadow-card);
 }
 
+.contact-card > div {
+  min-width: 0;
+}
+
 .contact-card-icon {
   width: 46px;
   height: 46px;
@@ -1968,14 +1976,20 @@ button {
 }
 
 .social-tab {
+  width: 100%;
+  min-width: 0;
   min-height: 54px;
-  padding: 0.9rem 1.45rem;
+  padding: 0.85rem 1.05rem;
   border-radius: var(--radius-md);
   border: 0;
-  font-size: 0.9rem;
+  font-size: clamp(0.78rem, 0.92vw, 0.9rem);
   font-weight: 800;
-  letter-spacing: 0.03em;
+  line-height: 1.25;
+  letter-spacing: 0.025em;
   text-transform: uppercase;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: break-word;
   animation: btnFloat 3.4s ease-in-out infinite;
 }
 
@@ -2352,6 +2366,12 @@ button {
 /* ==========================================================================
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
+@media (max-width: 1080px) {
+  .social-tabs-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 1024px) {
   .pillars-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2359,6 +2379,10 @@ button {
 
   .founder-grid {
     grid-template-columns: minmax(260px, 0.95fr) minmax(0, 1.05fr);
+  }
+
+  .contact-cards {
+    grid-template-columns: 1fr;
   }
 }
 
