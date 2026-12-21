@@ -830,6 +830,7 @@
       const fullName = String(formData.get("fullName") || "").trim();
       const phone = String(formData.get("phone") || "").trim();
       const email = String(formData.get("email") || "").trim();
+      const location = String(formData.get("location") || "").trim();
       const service = String(formData.get("service") || "").trim();
       const message = String(formData.get("message") || "").trim();
 
@@ -842,8 +843,8 @@
         errorMessage = "Please enter your phone number.";
       } else if (!email || !emailValid) {
         errorMessage = "Please enter a valid email address.";
-      } else if (!message) {
-        errorMessage = "Please share your project details or message.";
+      } else if (!location) {
+        errorMessage = "Please enter your location.";
       }
 
       if (errorMessage) {
@@ -864,8 +865,9 @@
         `Your Name: ${fullName}`,
         `Phone Number: ${phone}`,
         `Email Address: ${email}`,
+        `Location: ${location}`,
         `Service Interested In: ${service || "General Enquiry"}`,
-        `Project Details / Message: ${message}`,
+        `Project Details / Message: ${message || "Not provided"}`,
       ];
       lastInlineSummary = summaryLines.join("\n");
 

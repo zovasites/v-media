@@ -2220,6 +2220,20 @@
             </div>
 
             <div class="inline-enquiry-field">
+              <label for="inline-enquiry-location">
+                Location <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="inline-enquiry-location"
+                name="location"
+                type="text"
+                autocomplete="address-level2"
+                placeholder="e.g. Erode, Tamil Nadu"
+                required
+              />
+            </div>
+
+            <div class="inline-enquiry-field">
               <label for="inline-enquiry-service">Service Interested In</label>
               <div class="inline-enquiry-select-wrap">
                 <select id="inline-enquiry-service" name="service">
@@ -2250,14 +2264,13 @@
 
             <div class="inline-enquiry-field">
               <label for="inline-enquiry-message">
-                Project Details / Message <span class="required-mark" aria-hidden="true">*</span>
+                Project Details / Message
               </label>
               <textarea
                 id="inline-enquiry-message"
                 name="message"
                 rows="4"
                 placeholder="Tell us about your business, vision, or any specific requirements..."
-                required
               ></textarea>
             </div>
 
