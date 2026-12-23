@@ -103,10 +103,10 @@
         message,
       ].filter((line) => line !== null);
 
-      const mailtoUrl = `mailto:vathsan16@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
+      const mailtoUrl = `mailto:business@vmediagroup.in?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
 
       if (formStatus) {
-        formStatus.textContent = "Opening your email app to send your message to vathsan16@gmail.com.";
+        formStatus.textContent = "Opening your email app to send your message to business@vmediagroup.in.";
         formStatus.hidden = false;
       }
 
@@ -397,7 +397,7 @@
     goToSlide(0, "init");
   }
 
-  // Enquiry modal dialog (sends pre-filled details to vathsan16@gmail.com)
+  // Enquiry modal dialog (sends pre-filled details to business@vmediagroup.in)
   const enquiryModal = document.querySelector("[data-enquiry-modal]");
   const enquiryTriggers = Array.from(
     document.querySelectorAll("[data-enquiry-open]")
@@ -417,7 +417,7 @@
     const closeTargets = Array.from(
       enquiryModal.querySelectorAll("[data-enquiry-close]")
     );
-    const recipientEmail = "vathsan16@gmail.com";
+    const recipientEmail = "business@vmediagroup.in";
     let lastTrigger = null;
     let lastPlainSummary = "";
 
@@ -820,7 +820,7 @@
     const inlineStatusText = inlineEnquiryForm.querySelector("[data-inline-enquiry-status-text]");
     const inlineMailtoLink = inlineEnquiryForm.querySelector("[data-inline-enquiry-mailto]");
     const inlineCopyBtn = inlineEnquiryForm.querySelector("[data-inline-enquiry-copy]");
-    const recipientEmail = "vathsan16@gmail.com";
+    const recipientEmail = "business@vmediagroup.in";
     let lastInlineSummary = "";
 
     inlineEnquiryForm.addEventListener("submit", (event) => {
